@@ -1,0 +1,1570 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ASAS Ganjil 2026/2027 - Bahasa Inggris Kelas VIII | SMP Plus Islam Al-Fahd</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body.exam-active {
+      user-select: none;
+      -webkit-user-select: none;
+      overscroll-behavior-y: contain;
+    }
+    /* Custom scrollbar untuk bacaan dan drawer */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 99px; }
+
+    /* Drawer Animasi Mobile */
+    #navDrawer {
+      transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    #navDrawer.closed {
+      transform: translateY(100%);
+    }
+    #navDrawer.open {
+      transform: translateY(0);
+    }
+    @media (min-width: 1024px) {
+      #navDrawer.closed {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- ==================== 1. HALAMAN LOGIN & IDENTITAS ==================== -->
+  <div id="loginScreen" class="flex-1 flex flex-col items-center justify-start sm:justify-center p-3 sm:p-6">
+    <div class="w-full max-w-2xl bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
+      <!-- KOP SURAT SMP PLUS ISLAM AL-FAHD -->
+      <div class="w-full bg-white border-b-4 border-blue-800">
+        <img id="kopHeaderImg" src="kop.jpeg" alt="Kop SMP Plus Islam Al-Fahd"
+             onerror="this.style.display='none'; document.getElementById('kopFallback').classList.remove('hidden');"
+             class="w-full h-auto object-contain block" />
+        <!-- Fallback Kop Resmi jika file kop.jpeg belum diupload ke repo -->
+        <div id="kopFallback" class="hidden bg-gradient-to-r from-blue-950 via-blue-900 to-blue-800 text-white p-4 sm:p-5">
+          <div class="flex items-center gap-3 sm:gap-4">
+            <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-amber-400 text-blue-950 font-extrabold flex items-center justify-center text-center text-xs leading-tight shrink-0 border-2 border-white shadow">
+              AL-FAHD<br>PALEMBANG
+            </div>
+            <div>
+              <h1 class="text-lg sm:text-2xl font-extrabold tracking-tight">SMP PLUS ISLAM AL-FAHD</h1>
+              <p class="text-xs sm:text-sm font-semibold text-amber-300">TERAKREDITASI "A" — MEMBANGUN PERADABAN MULIA</p>
+              <p class="text-[11px] sm:text-xs text-blue-100 mt-1">Jln. Mayjen Noerdin Pandji, RT 11 RW 03, Kel. Jakabaring Selatan, Kec. Rambutan Kab. Banyuasin</p>
+              <p class="text-[11px] text-blue-200">Telp: (0711) 420 522 | Email: sekolahislam.alfahd2018@gmail.com | Web: www.al-fahd.sch.id</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-5 sm:p-7">
+        <div class="text-center mb-5">
+          <span class="inline-block px-3 py-1 rounded-full bg-blue-100 text-blue-800 text-xs font-bold uppercase tracking-wider mb-1">
+            Asesmen Sumatif Akhir Semester (ASAS) Ganjil
+          </span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">BAHASA INGGRIS — KELAS VIII</h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Tahun Pelajaran 2026/2027 • Waktu: 120 Menit • 35 Butir Soal</p>
+        </div>
+
+        <!-- Form Identitas Siswa -->
+        <form id="loginForm" class="space-y-4">
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Nama Lengkap Siswa *</label>
+            <input type="text" id="studentName" required placeholder="Ketik nama lengkap sesuai absen..."
+                   class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none text-sm font-medium" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Pilih Kelas *</label>
+              <select id="studentClass" required
+                      class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none text-sm font-semibold bg-white">
+                <option value="">-- Pilih Kelas --</option>
+                <option value="8 A IKHWAN">8 A IKHWAN</option>
+                <option value="8 B IKHWAN">8 B IKHWAN</option>
+                <option value="8C IKHWAN">8C IKHWAN</option>
+                <option value="8D IKHWAN">8D IKHWAN</option>
+                <option value="8A AKHWAT">8A AKHWAT</option>
+                <option value="8B AKHWAT">8B AKHWAT</option>
+                <option value="8C AKHWAT">8C AKHWAT</option>
+                <option value="8D AKHWAT">8D AKHWAT</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Nomor Absen *</label>
+              <input type="number" id="studentAbsen" min="1" max="50" required placeholder="Contoh: 14"
+                     class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none text-sm font-medium" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Token Ujian *</label>
+            <input type="text" id="examToken" required placeholder="Masukkan token dari pengawas (ASAS2026)"
+                   class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none text-sm font-bold uppercase tracking-widest" />
+          </div>
+
+          <!-- Tata Tertib Singkat -->
+          <div class="bg-amber-50 border border-amber-200 rounded-xl p-3.5 text-xs text-amber-900 space-y-1">
+            <p class="font-bold flex items-center gap-1.5">⚠️ PERHATIAN SEBELUM MEMULAI:</p>
+            <ul class="list-disc pl-4 space-y-0.5 text-[11px] sm:text-xs">
+              <li>Ujian berjalan dalam <strong>Mode Layar Penuh (Fullscreen)</strong>.</li>
+              <li>Dilarang keluar aplikasi, membuka tab lain, atau split-screen (Maksimal 3x peringatan).</li>
+              <li>Setelah ujian selesai dikumpulkan, <strong>perangkat ini akan terkunci</strong> dan hanya dapat dibuka oleh Guru Pengawas menggunakan PIN khusus.</li>
+            </ul>
+          </div>
+
+          <button type="submit"
+                  class="w-full py-3.5 rounded-xl bg-blue-800 hover:bg-blue-900 active:scale-[0.99] text-white font-bold text-sm sm:text-base shadow-lg shadow-blue-800/25 transition">
+            MULAI MENGERJAKAN UJIAN →
+          </button>
+        </form>
+
+        <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+          <span>Panitia ASAS SMP Plus Islam Al-Fahd</span>
+          <button onclick="openTeacherLogin()" class="text-blue-700 hover:underline font-semibold">
+            🔒 Panel Guru / Pengawas
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 2. HALAMAN UJIAN UTAMA (FULL MOBILE OPTIMIZED) ==================== -->
+  <div id="examScreen" class="hidden flex-1 flex flex-col h-screen overflow-hidden">
+    <!-- Top Bar Ringkas -->
+    <header class="bg-blue-900 text-white px-3 py-2.5 flex items-center justify-between shadow-md shrink-0 z-20">
+      <div class="flex items-center gap-2 min-w-0">
+        <div class="w-8 h-8 rounded-lg bg-amber-400 text-blue-950 font-extrabold flex items-center justify-center text-xs shrink-0">
+          VIII
+        </div>
+        <div class="truncate">
+          <p id="headerStudentName" class="text-xs sm:text-sm font-bold truncate leading-tight">Nama Siswa</p>
+          <p id="headerStudentClass" class="text-[10px] sm:text-xs text-blue-200 truncate">Kelas • Absen</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- Badge Pelanggaran -->
+        <div id="violationBadge" class="px-2 py-1 rounded-lg bg-blue-800 border border-blue-700 text-[11px] font-bold">
+          ⚠️ <span id="violationCount">0</span>/3
+        </div>
+        <!-- Timer -->
+        <div id="timerBox" class="px-2.5 py-1 rounded-lg bg-amber-400 text-blue-950 font-extrabold text-xs sm:text-sm tracking-wider">
+          120:00
+        </div>
+      </div>
+    </header>
+
+    <!-- Area Konten Soal Utama (Maksimalkan Ruang Layar HP) -->
+    <div class="flex-1 flex overflow-hidden relative">
+      <main id="questionScrollArea" class="flex-1 overflow-y-auto p-3 sm:p-6 pb-24 lg:pb-8">
+        <div class="max-w-3xl mx-auto">
+          <!-- Info Tipe & Nomor Soal -->
+          <div class="flex items-center justify-between mb-3">
+            <span id="questionTypeBadge" class="px-2.5 py-1 rounded-lg bg-blue-100 text-blue-800 text-xs font-bold">
+              Pilihan Ganda Biasa
+            </span>
+            <span class="text-xs font-bold text-slate-500">
+              Soal <span id="currentNumLabel" class="text-blue-800 text-sm">1</span> dari 35
+            </span>
+          </div>
+
+          <!-- Kartu Soal -->
+          <div id="questionCard" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-6 space-y-4">
+            <!-- Konten soal dirender dinamis oleh JavaScript -->
+          </div>
+        </div>
+      </main>
+
+      <!-- Laci / Drawer Daftar Soal (Tersembunyi di Mobile, Sidebar di Desktop) -->
+      <div id="drawerBackdrop" onclick="toggleDrawer(false)" class="hidden fixed inset-0 bg-slate-900/50 z-30 lg:hidden"></div>
+      <aside id="navDrawer"
+             class="closed fixed bottom-0 left-0 right-0 lg:static z-40 bg-white lg:w-80 border-t lg:border-t-0 lg:border-l border-slate-200 rounded-t-3xl lg:rounded-none shadow-2xl lg:shadow-none flex flex-col max-h-[82vh] lg:max-h-none">
+        <!-- Handle Tarik Mobile -->
+        <div class="p-3 border-b border-slate-100 flex items-center justify-between">
+          <div>
+            <h3 class="font-extrabold text-sm text-slate-800">Navigasi Nomor Soal</h3>
+            <p class="text-[11px] text-slate-500">Terjawab: <span id="answeredCounter" class="font-bold text-emerald-600">0</span> / 35 Soal</p>
+          </div>
+          <button onclick="toggleDrawer(false)" class="lg:hidden px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold">
+            Tutup ✕
+          </button>
+        </div>
+
+        <!-- Legenda Warna -->
+        <div class="px-3.5 py-2 bg-slate-50 border-b border-slate-100 flex flex-wrap gap-3 text-[11px] text-slate-600">
+          <span class="flex items-center gap-1"><i class="w-3 h-3 rounded bg-blue-700 inline-block"></i> Aktif</span>
+          <span class="flex items-center gap-1"><i class="w-3 h-3 rounded bg-emerald-500 inline-block"></i> Dijawab</span>
+          <span class="flex items-center gap-1"><i class="w-3 h-3 rounded bg-amber-400 inline-block"></i> Ragu</span>
+          <span class="flex items-center gap-1"><i class="w-3 h-3 rounded bg-slate-200 inline-block"></i> Kosong</span>
+        </div>
+
+        <!-- Grid Nomor 1 - 35 -->
+        <div id="questionGrid" class="p-3.5 overflow-y-auto grid grid-cols-5 sm:grid-cols-7 lg:grid-cols-5 gap-2">
+          <!-- Tombol nomor 1-35 dirender JS -->
+        </div>
+
+        <!-- Tombol Kumpulkan di dalam Drawer -->
+        <div class="p-3.5 border-t border-slate-200 bg-slate-50">
+          <button onclick="confirmSubmitExam()"
+                  class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow">
+            ✓ SELESAI & KUMPULKAN UJIAN
+          </button>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Bilah Navigasi Bawah Khusus Mobile & Tablet (Compact & Ergonomis) -->
+    <footer class="bg-white border-t border-slate-200 px-2.5 py-2 flex items-center justify-between gap-1.5 shrink-0 z-20 shadow-[0_-4px_12px_rgba(0,0,0,0.04)]">
+      <button id="btnPrev" onclick="prevQuestion()"
+              class="px-3 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-40 text-slate-700 font-bold text-xs sm:text-sm flex items-center gap-1">
+        ← <span class="hidden sm:inline">Sebelumnya</span>
+      </button>
+
+      <button id="btnDoubt" onclick="toggleDoubt()"
+              class="px-2.5 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs flex items-center gap-1">
+        ⚑ Ragu
+      </button>
+
+      <!-- Tombol Drawer Daftar Soal di Bilah Bawah -->
+      <button onclick="toggleDrawer(true)"
+              class="lg:hidden px-3 py-2.5 rounded-xl bg-blue-50 border border-blue-200 text-blue-800 font-extrabold text-xs flex items-center gap-1.5">
+        ☰ Daftar Soal (<span id="mobileProgressBadge">0/35</span>)
+      </button>
+
+      <button id="btnNext" onclick="nextQuestion()"
+              class="px-3.5 py-2.5 rounded-xl bg-blue-800 hover:bg-blue-900 text-white font-bold text-xs sm:text-sm flex items-center gap-1">
+        <span>Selanjutnya</span> →
+      </button>
+
+      <button id="btnSubmitBottom" onclick="confirmSubmitExam()"
+              class="hidden px-3.5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm">
+        ✓ Kumpulkan
+      </button>
+    </footer>
+  </div>
+
+  <!-- ==================== 3. LAYAR TERKUNCI SETELAH SELESAI (LOCKED SCREEN) ==================== -->
+  <div id="lockedScreen" class="hidden fixed inset-0 bg-slate-950 text-white z-50 flex items-center justify-center p-4 overflow-y-auto">
+    <div class="w-full max-w-md bg-slate-900 border border-slate-800 rounded-3xl p-6 text-center shadow-2xl space-y-5">
+      <div class="w-16 h-16 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center mx-auto text-3xl">
+        🔒
+      </div>
+
+      <div>
+        <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold uppercase">
+          Ujian Telah Selesai & Terkunci
+        </span>
+        <h2 class="text-xl font-extrabold mt-2">Terima Kasih Telah Mengerjakan</h2>
+        <p class="text-xs text-slate-400 mt-1">
+          Jawaban Anda telah tercatat. Perangkat ini dikunci otomatis agar tidak dapat digunakan untuk mengulang ujian.
+        </p>
+      </div>
+
+      <!-- Ringkasan Identitas Tanpa Menampilkan Skor ke Siswa -->
+      <div class="bg-slate-800/80 rounded-2xl p-4 text-left text-xs space-y-2 border border-slate-700">
+        <div class="flex justify-between">
+          <span class="text-slate-400">Nama Siswa:</span>
+          <span id="lockName" class="font-bold text-white">-</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-400">Kelas / Absen:</span>
+          <span id="lockClassAbsen" class="font-bold text-white">-</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-400">Waktu Selesai:</span>
+          <span id="lockTime" class="font-bold text-emerald-400">-</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-400">Status Pengiriman:</span>
+          <span id="lockSyncStatus" class="font-bold text-amber-300">Tersimpan</span>
+        </div>
+      </div>
+
+      <!-- Tombol Minta Buka Kunci (Hubungi Pengawas) -->
+      <div class="pt-2 space-y-2.5">
+        <button onclick="openUnlockModal()"
+                class="w-full py-3.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg transition">
+          🔑 Minta Buka Kunci (Hubungi Pengawas)
+        </button>
+        <button onclick="openTeacherLogin()"
+                class="w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold text-xs">
+          📊 Buka Panel Guru / Rekap Nilai
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 4. MODAL PIN BUKA KUNCI PENGAWAS ==================== -->
+  <div id="unlockModal" class="hidden fixed inset-0 bg-black/80 z-[60] flex items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-white rounded-2xl p-5 text-slate-800 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-extrabold text-base text-slate-900">🔑 Buka Kunci Perangkat</h3>
+        <button onclick="closeUnlockModal()" class="text-slate-400 hover:text-slate-700 font-bold">✕</button>
+      </div>
+      <p class="text-xs text-slate-600">
+        Silakan lapor kepada Guru Pengawas untuk memasukkan PIN pembuka kunci perangkat. <strong>Nilai siswa yang sudah masuk tidak akan terhapus.</strong>
+      </p>
+      <input type="password" id="unlockPinInput" placeholder="Masukkan PIN Pengawas..."
+             class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-blue-600 outline-none text-sm font-bold tracking-widest text-center" />
+      <p id="unlockErrorMsg" class="hidden text-xs text-red-600 font-bold text-center">PIN Salah! Hubungi Pengawas.</p>
+      <div class="flex gap-2">
+        <button onclick="closeUnlockModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs">Batal</button>
+        <button onclick="verifyUnlockPin()" class="flex-1 py-2.5 rounded-xl bg-blue-800 text-white font-bold text-xs">Buka Kunci</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 5. MODAL PERINGATAN ANTI-CURANG ==================== -->
+  <div id="cheatModal" class="hidden fixed inset-0 bg-red-950/90 z-[70] flex items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-white rounded-2xl p-6 text-center shadow-2xl space-y-4 border-4 border-red-600">
+      <div class="text-4xl">🚨</div>
+      <h3 class="text-lg font-extrabold text-red-700">PERINGATAN PELANGGARAN!</h3>
+      <p id="cheatMessage" class="text-xs sm:text-sm text-slate-700 font-medium">
+        Anda terdeteksi keluar dari layar penuh atau membuka aplikasi lain!
+      </p>
+      <div class="p-2.5 rounded-xl bg-red-50 text-red-800 text-xs font-bold">
+        Pelanggaran ke-<span id="modalViolationNum">1</span> dari maksimal 3 kali.
+      </div>
+      <button onclick="resumeFullscreenAfterWarning()"
+              class="w-full py-3 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs sm:text-sm">
+        KEMBALI KE LAYAR PENUH UJIAN
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== 6. PANEL GURU / REKAP NILAI & KOREKSI ESSAY ==================== -->
+  <div id="teacherPanel" class="hidden fixed inset-0 bg-slate-100 z-[80] flex flex-col overflow-hidden">
+    <header class="bg-blue-950 text-white px-4 py-3 flex flex-wrap items-center justify-between gap-2 shadow">
+      <div>
+        <h2 class="font-extrabold text-sm sm:text-base">📊 PANEL GURU — REKAP & KOREKSI ASAS BAHASA INGGRIS VIII</h2>
+        <p class="text-[11px] text-blue-200">SMP Plus Islam Al-Fahd • Poin Objektif = 3 (Max 90) • Essay = Koreksi Manual</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="fetchServerResults()" class="px-3 py-1.5 rounded-lg bg-blue-800 hover:bg-blue-700 text-xs font-bold">
+          ↻ Muat Ulang Data
+        </button>
+        <button onclick="exportToCSV()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-xs font-bold">
+          ⬇ Export Excel (CSV)
+        </button>
+        <button onclick="closeTeacherPanel()" class="px-3 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-xs font-bold">
+          Tutup ✕
+        </button>
+      </div>
+    </header>
+
+    <!-- Pengaturan URL Apps Script -->
+    <div class="bg-white border-b border-slate-200 px-4 py-2.5 flex flex-wrap items-center gap-2 text-xs">
+      <span class="font-bold text-slate-700">URL Google Apps Script:</span>
+      <input type="text" id="scriptUrlInput" placeholder="Tempel URL Web App (/exec) di sini..."
+             class="flex-1 min-w-[220px] px-3 py-1.5 rounded-lg border border-slate-300 text-xs" />
+      <button onclick="saveScriptUrl()" class="px-3 py-1.5 rounded-lg bg-slate-800 text-white font-bold">
+        Simpan URL
+      </button>
+    </div>
+
+    <!-- Filter & Statistik -->
+    <div class="p-4 overflow-y-auto flex-1 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <label class="text-xs font-bold text-slate-600">Filter Kelas:</label>
+          <select id="filterKelas" onchange="renderTeacherTable()" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold">
+            <option value="ALL">Semua Kelas (8A - 8D)</option>
+            <option value="8 A IKHWAN">8 A IKHWAN</option>
+            <option value="8 B IKHWAN">8 B IKHWAN</option>
+            <option value="8C IKHWAN">8C IKHWAN</option>
+            <option value="8D IKHWAN">8D IKHWAN</option>
+            <option value="8A AKHWAT">8A AKHWAT</option>
+            <option value="8B AKHWAT">8B AKHWAT</option>
+            <option value="8C AKHWAT">8C AKHWAT</option>
+            <option value="8D AKHWAT">8D AKHWAT</option>
+          </select>
+        </div>
+        <div id="teacherStats" class="text-xs font-bold text-slate-600">
+          Total Data: 0 Siswa
+        </div>
+      </div>
+
+      <!-- Tabel Hasil Siswa -->
+      <div class="bg-white rounded-xl shadow border border-slate-200 overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="bg-slate-800 text-white">
+              <th class="p-3">No</th>
+              <th class="p-3">Waktu</th>
+              <th class="p-3">Nama Siswa</th>
+              <th class="p-3">Kelas</th>
+              <th class="p-3">Absen</th>
+              <th class="p-3">Pelanggaran</th>
+              <th class="p-3">Benar (30)</th>
+              <th class="p-3">Skor Auto (×3)</th>
+              <th class="p-3">Skor Essay</th>
+              <th class="p-3">Total Nilai</th>
+              <th class="p-3">Aksi Koreksi</th>
+            </tr>
+          </thead>
+          <tbody id="teacherTableBody" class="divide-y divide-slate-200">
+            <tr><td colspan="11" class="p-6 text-center text-slate-400">Belum ada data atau klik "Muat Ulang Data".</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 7. MODAL KOREKSI JAWABAN ESSAY SISWA ==================== -->
+  <div id="essayGradeModal" class="hidden fixed inset-0 bg-black/75 z-[90] flex items-center justify-center p-3">
+    <div class="w-full max-w-2xl bg-white rounded-2xl shadow-2xl max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="p-4 bg-blue-900 text-white flex items-center justify-between">
+        <div>
+          <h3 id="essayStudentTitle" class="font-extrabold text-sm">Koreksi Essay Siswa</h3>
+          <p id="essayStudentMeta" class="text-[11px] text-blue-200">Kelas • Skor Otomatis: 0</p>
+        </div>
+        <button onclick="closeEssayModal()" class="text-white font-bold">✕</button>
+      </div>
+      <div id="essayReviewBody" class="p-4 overflow-y-auto space-y-3 text-xs flex-1">
+        <!-- Detail jawaban essay 31-35 -->
+      </div>
+      <div class="p-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <label class="font-bold text-xs text-slate-700">Total Poin Essay (0 - 10):</label>
+          <input type="number" id="manualEssayInput" min="0" max="100" value="0"
+                 class="w-20 px-2.5 py-1.5 rounded-lg border border-slate-300 font-bold text-sm text-center" />
+        </div>
+        <button onclick="saveManualEssayScore()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs">
+          💾 Simpan Nilai Essay
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // KONFIGURASI UTAMA UJIAN
+    // =========================================================================
+    // Ganti URL di bawah ini dengan URL Web App Google Apps Script Anda
+    let APPS_SCRIPT_URL = localStorage.getItem("ALFAHD_SCRIPT_URL") || "PASTE_URL_WEB_APP_APPS_SCRIPT_ANDA_DISINI";
+    const EXAM_TOKEN = "ASAS2026";
+    const ADMIN_PIN = "GURU12345";
+    const EXAM_DURATION_MINUTES = 120;
+
+    // =========================================================================
+    // BANK SOAL LENGKAP (35 BUTIR SESUAI NASKAH ASLI)
+    // =========================================================================
+    // Catatan Gambar:
+    // Letakkan file gambar soal di repositori GitHub dengan nama:
+    // soal1.jpeg, soal3.jpeg, soal4.jpeg, soal5.jpeg, taylor.png (atau otomatis pakai ilustrasi cadangan jika belum diunggah)
+    const QUESTIONS = [
+      // --- PILIHAN GANDA BIASA (1 - 10) ---
+      {
+        no: 1, type: "pg",
+        instruction: "Untuk Soal 1 s.d. 5 pilihlah jawaban yang paling benar pada soal dibawah ini!",
+        image: "soal1.jpeg",
+        imageCaption: "Ilustrasi Soal No. 1 (Keluarga makan malam bersama)",
+        text: "Look at the picture. What did they do last night?",
+        options: [
+          { key: "A", text: "She was jogging in the park." },
+          { key: "B", text: "They had dinner together." },
+          { key: "C", text: "They travelled to Jogja together." },
+          { key: "D", text: "They stayed in the house." }
+        ],
+        answer: "B"
+      },
+      {
+        no: 2, type: "pg",
+        text: "Amanda : What did you do at 4 O’clock yesterday afternoon?<br>Alma : ……………………………….. .",
+        options: [
+          { key: "A", text: "I went shopping with my aunt." },
+          { key: "B", text: "I am reading the newspaper." },
+          { key: "C", text: "They went shopping with their mother." },
+          { key: "D", text: "She was cleaning the kitchen." }
+        ],
+        answer: "A"
+      },
+      {
+        no: 3, type: "pg",
+        image: "soal3.jpeg",
+        imageCaption: "Ilustrasi Soal No. 3 (Anak-anak bermain di taman bermain)",
+        text: "Look at the picture. What did they do on Sunday morning?",
+        options: [
+          { key: "A", text: "They were playing in the playground." },
+          { key: "B", text: "They was played in the playground." },
+          { key: "C", text: "They are playing the flowers in the park." },
+          { key: "D", text: "They played in the playground." }
+        ],
+        answer: "D"
+      },
+      {
+        no: 4, type: "pg",
+        image: "soal4.jpeg",
+        imageCaption: "Ilustrasi Soal No. 4 (Ibu dan anak membuat kue cokelat)",
+        text: "Look at the picture. What did they do yesterday afternoon?",
+        options: [
+          { key: "A", text: "They cooked some cookies in the kitchen." },
+          { key: "B", text: "They was cleaned the house." },
+          { key: "C", text: "They made a chocolate cake." },
+          { key: "D", text: "They were making a chocolate cake." }
+        ],
+        answer: "C"
+      },
+      {
+        no: 5, type: "pg",
+        image: "soal5.jpeg",
+        imageCaption: "Ilustrasi Soal No. 5 (Bibi Kaitlyn mencuci piring)",
+        text: "Look at the picture. What did aunt Kaitlyn do this morning?",
+        options: [
+          { key: "A", text: "She is washed the dishes." },
+          { key: "B", text: "She washed the dishes." },
+          { key: "C", text: "She was washing the dishes." },
+          { key: "D", text: "She likes to washed the dishes." }
+        ],
+        answer: "B"
+      },
+      {
+        no: 6, type: "pg",
+        passageTitle: "Read the text to answer questions no. 6-10!",
+        passage: "Last Wednesday, Alex went shopping with his mother, Patricia. They went to the town by bus and had a burger in a café before they went to the shops. Alex’s mum wanted to buy a new bike for his younger sister, Jill. It was her birthday on Friday. The name of the toyshop was Pete’s Toy. They bought Jill a new red bike and took it home on the bus.",
+        text: "Where did Alex and his mum go last Wednesday?",
+        options: [
+          { key: "A", text: "They went shopping in town." },
+          { key: "B", text: "They didn’t go to the café." },
+          { key: "C", text: "They wanted to buy some toys." },
+          { key: "D", text: "They had a lot of fun together." }
+        ],
+        answer: "A"
+      },
+      {
+        no: 7, type: "pg",
+        passageTitle: "Read the text to answer questions no. 6-10!",
+        passage: "Last Wednesday, Alex went shopping with his mother, Patricia. They went to the town by bus and had a burger in a café before they went to the shops. Alex’s mum wanted to buy a new bike for his younger sister, Jill. It was her birthday on Friday. The name of the toyshop was Pete’s Toy. They bought Jill a new red bike and took it home on the bus.",
+        text: "How did they go to the town?",
+        options: [
+          { key: "A", text: "They went by taxi." },
+          { key: "B", text: "They went by airplane." },
+          { key: "C", text: "They went by ship." },
+          { key: "D", text: "They went by bus." }
+        ],
+        answer: "D"
+      },
+      {
+        no: 8, type: "pg",
+        passageTitle: "Read the text to answer questions no. 6-10!",
+        passage: "Last Wednesday, Alex went shopping with his mother, Patricia. They went to the town by bus and had a burger in a café before they went to the shops. Alex’s mum wanted to buy a new bike for his younger sister, Jill. It was her birthday on Friday. The name of the toyshop was Pete’s Toy. They bought Jill a new red bike and took it home on the bus.",
+        text: "What was the name of the toy shop?",
+        options: [
+          { key: "A", text: "It was Peter’s Toy." },
+          { key: "B", text: "It was Pat’s Toy." },
+          { key: "C", text: "It was Piere’s Toy." },
+          { key: "D", text: "It was Pete’s Toy." }
+        ],
+        answer: "D"
+      },
+      {
+        no: 9, type: "pg",
+        passageTitle: "Read the text to answer questions no. 6-10!",
+        passage: "Last Wednesday, Alex went shopping with his mother, Patricia. They went to the town by bus and had a burger in a café before they went to the shops. Alex’s mum wanted to buy a new bike for his younger sister, Jill. It was her birthday on Friday. The name of the toyshop was Pete’s Toy. They bought Jill a new red bike and took it home on the bus.",
+        text: "When was Jill’s birthday?",
+        options: [
+          { key: "A", text: "It is on Saturday." },
+          { key: "B", text: "It is on Friday." },
+          { key: "C", text: "It was on Saturday." },
+          { key: "D", text: "It was on Friday." }
+        ],
+        answer: "D"
+      },
+      {
+        no: 10, type: "pg",
+        passageTitle: "Read the text to answer questions no. 6-10!",
+        passage: "Last Wednesday, Alex went shopping with his mother, Patricia. They went to the town by bus and had a burger in a café before they went to the shops. Alex’s mum wanted to buy a new bike for his younger sister, Jill. It was her birthday on Friday. The name of the toyshop was Pete’s Toy. They bought Jill a new red bike and took it home on the bus.",
+        text: "What happened in the end of the story?",
+        options: [
+          { key: "A", text: "They bought a new red bike for Jill and took it home on the bus." },
+          { key: "B", text: "They bought a burger for Jill and took it home." },
+          { key: "C", text: "They bought Jill red new sneakers." },
+          { key: "D", text: "They bought Jill a new red hat." }
+        ],
+        answer: "A"
+      },
+
+      // --- PILIHAN GANDA KOMPLEKS (11 - 25) ---
+      {
+        no: 11, type: "pgk",
+        text: "Which statements are correct based on “Past Tense form” …",
+        statements: [
+          "1. My family and I stayed at the hotel last week.",
+          "2. We had breakfast at the cafe.",
+          "3. Dina ate spaghetti for dinner last night.",
+          "4. Nisa and Fina swim in the river."
+        ],
+        answer: "A" // 1, 2, 3 benar
+      },
+      {
+        no: 12, type: "pgk",
+        text: "Which statements are correct based on “Past Tense form” …",
+        statements: [
+          "1. They are walking the dog in the park.",
+          "2. She didn’t wear the school uniform.",
+          "3. We are did laundry in the laundry room.",
+          "4. Nabila and Sinta didn’t buy some fruits."
+        ],
+        answer: "C" // 2, 4 benar
+      },
+      {
+        no: 13, type: "pgk",
+        text: "Which statements are correct based on “Past Tense form” …",
+        statements: [
+          "1. She didn’t buy anything at the Sunday market.",
+          "2. He readed a magazine every day.",
+          "3. They didn’t build that penthouse.",
+          "4. I practice the piano twice a week."
+        ],
+        answer: "B" // 1, 3 benar
+      },
+      {
+        no: 14, type: "pgk",
+        text: "Which statements are correct based on “Past Tense form” …",
+        statements: [
+          "1. Tom Holland went to Paris for film festival.",
+          "2. My father drank coffee this morning.",
+          "3. Linda and Nasya watched a movie last night.",
+          "4. My mother is cooking for dinner now."
+        ],
+        answer: "A" // 1, 2, 3 benar
+      },
+      {
+        no: 15, type: "pgk",
+        text: "Which statements are possible to answer the question “Where did Hanny go on last Sunday?”",
+        statements: [
+          "1. She went shopping at the mall last Sunday.",
+          "2. She was having dinner together last Sunday.",
+          "3. She went to the gym with her sister last Sunday.",
+          "4. She cooked chicken and pasta last Sunday."
+        ],
+        answer: "B" // 1, 3 benar
+      },
+      {
+        no: 16, type: "pgk",
+        text: "Choose the best verbs for this sentence: <em>\"Last month, my family ... to Bali by plane.\"</em>",
+        statements: [
+          "1. Went",
+          "2. Go",
+          "3. Travelled",
+          "4. Travels"
+        ],
+        answer: "B" // 1, 3 benar
+      },
+      {
+        no: 17, type: "pgk",
+        text: "Which statements are correct below?",
+        statements: [
+          "1. Dina didn't come to school yesterday because she was sick.",
+          "2. Did they finish the project last week?",
+          "3. We went to Palembang and visited Ampera Bridge last holiday.",
+          "4. My brother was not at home when I arriving."
+        ],
+        answer: "A" // 1, 2, 3 benar
+      },
+      {
+        no: 18, type: "pgk",
+        text: "Which statements of “Past Tense with adverb of time” are correct?",
+        statements: [
+          "1. They visited their uncle two weeks ago.",
+          "2. I met my old friend in 2020.",
+          "3. He called you this morning.",
+          "4. The film started at eight o'clock last night."
+        ],
+        answer: "D" // Semua benar
+      },
+      {
+        no: 19, type: "pgk",
+        text: "Which statements are correct related to the plastic pollution?",
+        statements: [
+          "1. There are no plastic pollution on earth.",
+          "2. Indonesia is the second largest producer of marine plastic waste in the world.",
+          "3. Dinosaurs went extinct 66 million years ago caused by plastic waste.",
+          "4. Plastic waste doesn’t decompose easily."
+        ],
+        answer: "C" // 2, 4 benar
+      },
+      {
+        no: 20, type: "pgk",
+        text: "Which statements are correct related to the “Save our planet” poster?",
+        statements: [
+          "1. Reduce waste and recycle.",
+          "2. Save energy at home.",
+          "3. Choose sustainable public transport.",
+          "4. Throw your rubbish away to the river."
+        ],
+        answer: "A" // 1, 2, 3 benar
+      },
+      {
+        no: 21, type: "pgk",
+        text: "Choose the correct Past forms below!",
+        statements: [
+          "1. stand – stood",
+          "2. leave – left",
+          "3. forget – forgot",
+          "4. give – gave"
+        ],
+        answer: "D" // Semua benar
+      },
+      {
+        no: 22, type: "pgk",
+        text: "Choose the correct Past forms below!",
+        statements: [
+          "1. Arrive – arrived",
+          "2. Make – maked",
+          "3. Show – showed",
+          "4. Play – player"
+        ],
+        answer: "B" // 1, 3 benar
+      },
+      {
+        no: 23, type: "pgk",
+        text: "Choose the correct Past forms below!",
+        statements: [
+          "1. fly – flew",
+          "2. love – loves",
+          "3. think – thought",
+          "4. fit – fitting"
+        ],
+        answer: "B" // 1, 3 benar
+      },
+      {
+        no: 24, type: "pgk",
+        passage: "Last Sunday, Sari and her family went to the beach. They left home at 7 a.m. and arrived at 9 a.m. Sari built a sandcastle while her brother swam in the sea. Her parents sat under a tree and drank coconut water. They didn't go home until the sun set.",
+        text: "Choose the correct statements based on the text!",
+        statements: [
+          "1. Sari's family left home at 9 a.m.",
+          "2. The trip to the beach took about two hours.",
+          "3. Sari's brother swam in the lake.",
+          "4. Sari's parents drank coconut water."
+        ],
+        answer: "C" // 2, 4 benar
+      },
+      {
+        no: 25, type: "pgk",
+        text: "“Renee … ballet at the ballet studio”. Which Past forms are correct?",
+        statements: [
+          "1. practiced",
+          "2. did",
+          "3. learned",
+          "4. met"
+        ],
+        answer: "A" // 1, 2, 3 benar
+      },
+
+      // --- MENJODOHKAN ISIAN (26 - 30) ---
+      {
+        no: 26, type: "matching",
+        image: "taylor.png",
+        passageTitle: "Read the text! — Taylor Swift",
+        passage: "Taylor Alison Swift or more popular with Taylor Swift was born in Pennsylvania, USA. She is 37 years old and her birthday is on 13th December. She is a music country singer. Taylor Swift loves to sing since childhood. Her first song is “Lucky You” which she wrote while still sitting in school. Taylor Swift likes to sing while playing the guitar. Her appearance and performance are simple but charming. On concert, she usually using a short dress and carrying the guitar. She always sings with relaxing and soulful. Taylor Swift is very beautiful. She is tall and her skin is white; her eyes are blue. Her nose is sharp, she has curly hair, and its colour is blond. Taylor Swift won many awards and she has got lots of song, lots of fans, and some cats. She has got five cats. They are so cute, look at Olivia, one of her cats. It is small and it has got short white hair.",
+        statementA: "26. When is Taylor’s birthday?",
+        choices: [
+          "It’s blond.",
+          "No, it hasn’t.",
+          "It’s on 13th descember.",
+          "No, she isn’t.",
+          "She loves short dress."
+        ],
+        answer: "It’s on 13th descember."
+      },
+      {
+        no: 27, type: "matching",
+        image: "taylor.png",
+        passageTitle: "Read the text! — Taylor Swift",
+        passage: "Taylor Alison Swift or more popular with Taylor Swift was born in Pennsylvania, USA. She is 37 years old and her birthday is on 13th December. She is a music country singer. Taylor Swift loves to sing since childhood. Her first song is “Lucky You” which she wrote while still sitting in school. Taylor Swift likes to sing while playing the guitar. Her appearance and performance are simple but charming. On concert, she usually using a short dress and carrying the guitar. She always sings with relaxing and soulful. Taylor Swift is very beautiful. She is tall and her skin is white; her eyes are blue. Her nose is sharp, she has curly hair, and its colour is blond. Taylor Swift won many awards and she has got lots of song, lots of fans, and some cats. She has got five cats. They are so cute, look at Olivia, one of her cats. It is small and it has got short white hair.",
+        statementA: "27. Is she short?",
+        choices: [
+          "It’s blond.",
+          "No, it hasn’t.",
+          "It’s on 13th descember.",
+          "No, she isn’t.",
+          "She loves short dress."
+        ],
+        answer: "No, she isn’t."
+      },
+      {
+        no: 28, type: "matching",
+        image: "taylor.png",
+        passageTitle: "Read the text! — Taylor Swift",
+        passage: "Taylor Alison Swift or more popular with Taylor Swift was born in Pennsylvania, USA. She is 37 years old and her birthday is on 13th December. She is a music country singer. Taylor Swift loves to sing since childhood. Her first song is “Lucky You” which she wrote while still sitting in school. Taylor Swift likes to sing while playing the guitar. Her appearance and performance are simple but charming. On concert, she usually using a short dress and carrying the guitar. She always sings with relaxing and soulful. Taylor Swift is very beautiful. She is tall and her skin is white; her eyes are blue. Her nose is sharp, she has curly hair, and its colour is blond. Taylor Swift won many awards and she has got lots of song, lots of fans, and some cats. She has got five cats. They are so cute, look at Olivia, one of her cats. It is small and it has got short white hair.",
+        statementA: "28. What colour is her hair?",
+        choices: [
+          "It’s blond.",
+          "No, it hasn’t.",
+          "It’s on 13th descember.",
+          "No, she isn’t.",
+          "She loves short dress."
+        ],
+        answer: "It’s blond."
+      },
+      {
+        no: 29, type: "matching",
+        image: "taylor.png",
+        passageTitle: "Read the text! — Taylor Swift",
+        passage: "Taylor Alison Swift or more popular with Taylor Swift was born in Pennsylvania, USA. She is 37 years old and her birthday is on 13th December. She is a music country singer. Taylor Swift loves to sing since childhood. Her first song is “Lucky You” which she wrote while still sitting in school. Taylor Swift likes to sing while playing the guitar. Her appearance and performance are simple but charming. On concert, she usually using a short dress and carrying the guitar. She always sings with relaxing and soulful. Taylor Swift is very beautiful. She is tall and her skin is white; her eyes are blue. Her nose is sharp, she has curly hair, and its colour is blond. Taylor Swift won many awards and she has got lots of song, lots of fans, and some cats. She has got five cats. They are so cute, look at Olivia, one of her cats. It is small and it has got short white hair.",
+        statementA: "29. What are her favourite clothes?",
+        choices: [
+          "It’s blond.",
+          "No, it hasn’t.",
+          "It’s on 13th descember.",
+          "No, she isn’t.",
+          "She loves short dress."
+        ],
+        answer: "She loves short dress."
+      },
+      {
+        no: 30, type: "matching",
+        image: "taylor.png",
+        passageTitle: "Read the text! — Taylor Swift",
+        passage: "Taylor Alison Swift or more popular with Taylor Swift was born in Pennsylvania, USA. She is 37 years old and her birthday is on 13th December. She is a music country singer. Taylor Swift loves to sing since childhood. Her first song is “Lucky You” which she wrote while still sitting in school. Taylor Swift likes to sing while playing the guitar. Her appearance and performance are simple but charming. On concert, she usually using a short dress and carrying the guitar. She always sings with relaxing and soulful. Taylor Swift is very beautiful. She is tall and her skin is white; her eyes are blue. Her nose is sharp, she has curly hair, and its colour is blond. Taylor Swift won many awards and she has got lots of song, lots of fans, and some cats. She has got five cats. They are so cute, look at Olivia, one of her cats. It is small and it has got short white hair.",
+        statementA: "30. Has Olivia got a long curly hair?",
+        choices: [
+          "It’s blond.",
+          "No, it hasn’t.",
+          "It’s on 13th descember.",
+          "No, she isn’t.",
+          "She loves short dress."
+        ],
+        answer: "No, it hasn’t."
+      },
+
+      // --- ESSAY BERSTRUKTUR (31 - 35) ---
+      {
+        no: 31, type: "essay",
+        passageTitle: "Read the story carefully to answer questions 31 - 35!",
+        passage: "Long ago, a poor widow named Mbok Sirni lived alone in a small village. She wanted to have a child very much, but she had no husband and no family. One day, she met a giant named Buto Ijo in the forest. The giant gave her some cucumber seeds and told her to plant them. He also made a cruel deal with her. When the child grew up, he would come back and eat her. Mbok Sirni was afraid, but she really wanted a child, so she agreed. She planted the seeds and took care of them every day. Soon, a big golden cucumber grew in her garden. When she cut it open, she found a beautiful baby girl inside. She named the baby Timun Mas, and she loved her very much.<br><br>Timun Mas grew into a kind and brave girl. On her seventeenth birthday, Buto Ijo came to take her. Mbok Sirni gave her daughter four small bags and told her to run away. Timun Mas ran into the forest, and the giant chased her. She threw the first bag, and a large cucumber field appeared. The giant ate the cucumbers, but he kept running after her. She threw the second bag, and it turned into a thick bamboo forest. Then she threw the third bag, and a wide sea appeared. At last, she threw the fourth bag, and it became a deep, boiling swamp. The giant could not escape and he sank into the mud. Timun Mas was finally safe, and she lived happily with her mother.",
+        text: "31. Who was Mbok Sirni, and what did she want very much?"
+      },
+      {
+        no: 32, type: "essay",
+        passageTitle: "Read the story carefully to answer questions 31 - 35!",
+        passage: "Long ago, a poor widow named Mbok Sirni lived alone in a small village. She wanted to have a child very much, but she had no husband and no family. One day, she met a giant named Buto Ijo in the forest. The giant gave her some cucumber seeds and told her to plant them. He also made a cruel deal with her. When the child grew up, he would come back and eat her. Mbok Sirni was afraid, but she really wanted a child, so she agreed. She planted the seeds and took care of them every day. Soon, a big golden cucumber grew in her garden. When she cut it open, she found a beautiful baby girl inside. She named the baby Timun Mas, and she loved her very much.<br><br>Timun Mas grew into a kind and brave girl. On her seventeenth birthday, Buto Ijo came to take her. Mbok Sirni gave her daughter four small bags and told her to run away. Timun Mas ran into the forest, and the giant chased her. She threw the first bag, and a large cucumber field appeared. The giant ate the cucumbers, but he kept running after her. She threw the second bag, and it turned into a thick bamboo forest. Then she threw the third bag, and a wide sea appeared. At last, she threw the fourth bag, and it became a deep, boiling swamp. The giant could not escape and he sank into the mud. Timun Mas was finally safe, and she lived happily with her mother.",
+        text: "32. What did Buto Ijo give to Mbok Sirni, and what did he ask in return?"
+      },
+      {
+        no: 33, type: "essay",
+        passageTitle: "Read the story carefully to answer questions 31 - 35!",
+        passage: "Long ago, a poor widow named Mbok Sirni lived alone in a small village. She wanted to have a child very much, but she had no husband and no family. One day, she met a giant named Buto Ijo in the forest. The giant gave her some cucumber seeds and told her to plant them. He also made a cruel deal with her. When the child grew up, he would come back and eat her. Mbok Sirni was afraid, but she really wanted a child, so she agreed. She planted the seeds and took care of them every day. Soon, a big golden cucumber grew in her garden. When she cut it open, she found a beautiful baby girl inside. She named the baby Timun Mas, and she loved her very much.<br><br>Timun Mas grew into a kind and brave girl. On her seventeenth birthday, Buto Ijo came to take her. Mbok Sirni gave her daughter four small bags and told her to run away. Timun Mas ran into the forest, and the giant chased her. She threw the first bag, and a large cucumber field appeared. The giant ate the cucumbers, but he kept running after her. She threw the second bag, and it turned into a thick bamboo forest. Then she threw the third bag, and a wide sea appeared. At last, she threw the fourth bag, and it became a deep, boiling swamp. The giant could not escape and he sank into the mud. Timun Mas was finally safe, and she lived happily with her mother.",
+        text: "33. What did Mbok Sirni give to Timun Mas before she ran away?"
+      },
+      {
+        no: 34, type: "essay",
+        passageTitle: "Read the story carefully to answer questions 31 - 35!",
+        passage: "Long ago, a poor widow named Mbok Sirni lived alone in a small village. She wanted to have a child very much, but she had no husband and no family. One day, she met a giant named Buto Ijo in the forest. The giant gave her some cucumber seeds and told her to plant them. He also made a cruel deal with her. When the child grew up, he would come back and eat her. Mbok Sirni was afraid, but she really wanted a child, so she agreed. She planted the seeds and took care of them every day. Soon, a big golden cucumber grew in her garden. When she cut it open, she found a beautiful baby girl inside. She named the baby Timun Mas, and she loved her very much.<br><br>Timun Mas grew into a kind and brave girl. On her seventeenth birthday, Buto Ijo came to take her. Mbok Sirni gave her daughter four small bags and told her to run away. Timun Mas ran into the forest, and the giant chased her. She threw the first bag, and a large cucumber field appeared. The giant ate the cucumbers, but he kept running after her. She threw the second bag, and it turned into a thick bamboo forest. Then she threw the third bag, and a wide sea appeared. At last, she threw the fourth bag, and it became a deep, boiling swamp. The giant could not escape and he sank into the mud. Timun Mas was finally safe, and she lived happily with her mother.",
+        text: "34. How did Timun Mas escape from Buto Ijo? Explain the events in order."
+      },
+      {
+        no: 35, type: "essay",
+        passageTitle: "Read the story carefully to answer questions 31 - 35!",
+        passage: "Long ago, a poor widow named Mbok Sirni lived alone in a small village. She wanted to have a child very much, but she had no husband and no family. One day, she met a giant named Buto Ijo in the forest. The giant gave her some cucumber seeds and told her to plant them. He also made a cruel deal with her. When the child grew up, he would come back and eat her. Mbok Sirni was afraid, but she really wanted a child, so she agreed. She planted the seeds and took care of them every day. Soon, a big golden cucumber grew in her garden. When she cut it open, she found a beautiful baby girl inside. She named the baby Timun Mas, and she loved her very much.<br><br>Timun Mas grew into a kind and brave girl. On her seventeenth birthday, Buto Ijo came to take her. Mbok Sirni gave her daughter four small bags and told her to run away. Timun Mas ran into the forest, and the giant chased her. She threw the first bag, and a large cucumber field appeared. The giant ate the cucumbers, but he kept running after her. She threw the second bag, and it turned into a thick bamboo forest. Then she threw the third bag, and a wide sea appeared. At last, she threw the fourth bag, and it became a deep, boiling swamp. The giant could not escape and he sank into the mud. Timun Mas was finally safe, and she lived happily with her mother.",
+        text: "35. What moral lesson can we learn from this story? Explain in your own words."
+      }
+    ];
+
+    // =========================================================================
+    // STATE APLIKASI
+    // =========================================================================
+    let currentIdx = 0;
+    let userAnswers = {};
+    let userDoubts = {};
+    let studentInfo = null;
+    let violations = 0;
+    let timerSeconds = EXAM_DURATION_MINUTES * 60;
+    let timerInterval = null;
+    let examInProgress = false;
+    let serverDataCache = [];
+    let activeEssaySubmissionId = null;
+
+    // Buat Device ID unik
+    let deviceId = localStorage.getItem("ALFAHD_DEVICE_ID");
+    if (!deviceId) {
+      deviceId = "DEV-" + Math.random().toString(36).substring(2, 10).toUpperCase();
+      localStorage.setItem("ALFAHD_DEVICE_ID", deviceId);
+    }
+
+    // =========================================================================
+    // INISIALISASI & CEK KUNCI PERANGKAT
+    // =========================================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("scriptUrlInput").value = APPS_SCRIPT_URL;
+      const lockedData = localStorage.getItem("ALFAHD_DEVICE_LOCKED");
+      if (lockedData) {
+        showLockedScreen(JSON.parse(lockedData));
+      }
+    });
+
+    // =========================================================================
+    // LOGIN SISWA & MULAI UJIAN
+    // =========================================================================
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      // Cek ulang apakah device sedang terkunci
+      if (localStorage.getItem("ALFAHD_DEVICE_LOCKED")) {
+        showLockedScreen(JSON.parse(localStorage.getItem("ALFAHD_DEVICE_LOCKED")));
+        return;
+      }
+
+      const name = document.getElementById("studentName").value.trim();
+      const kelas = document.getElementById("studentClass").value;
+      const absen = document.getElementById("studentAbsen").value.trim();
+      const token = document.getElementById("examToken").value.trim().toUpperCase();
+
+      if (token !== EXAM_TOKEN) {
+        alert("Token Ujian Salah! Silakan tanyakan token kepada Guru Pengawas.");
+        return;
+      }
+
+      studentInfo = { name, kelas, absen, startTime: new Date().toISOString() };
+      document.getElementById("headerStudentName").textContent = name;
+      document.getElementById("headerStudentClass").textContent = `${kelas} • Absen ${absen}`;
+
+      // Aktifkan Fullscreen
+      try {
+        if (document.documentElement.requestFullscreen) {
+          await document.documentElement.requestFullscreen();
+        } else if (document.documentElement.webkitRequestFullscreen) {
+          await document.documentElement.webkitRequestFullscreen();
+        }
+      } catch (err) {
+        console.warn("Fullscreen diblokir browser:", err);
+      }
+
+      document.getElementById("loginScreen").classList.add("hidden");
+      document.getElementById("examScreen").classList.remove("hidden");
+      document.body.classList.add("exam-active");
+
+      examInProgress = true;
+      renderGrid();
+      renderQuestion(0);
+      startTimer();
+    });
+
+    // =========================================================================
+    // TIMER UJIAN
+    // =========================================================================
+    function startTimer() {
+      timerInterval = setInterval(() => {
+        if (!examInProgress) return;
+        timerSeconds--;
+        const mins = Math.floor(timerSeconds / 60);
+        const secs = timerSeconds % 60;
+        document.getElementById("timerBox").textContent =
+          `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+
+        if (timerSeconds <= 300) {
+          document.getElementById("timerBox").classList.replace("bg-amber-400", "bg-red-600");
+          document.getElementById("timerBox").classList.replace("text-blue-950", "text-white");
+        }
+        if (timerSeconds <= 0) {
+          clearInterval(timerInterval);
+          submitExam("Waktu Habis");
+        }
+      }, 1000);
+    }
+
+    // =========================================================================
+    // KEAMANAN ANTI-CURANG (LOCKDOWN & DETEKSI PINDAH TAB/KELUAR)
+    // =========================================================================
+    function registerViolation(reason) {
+      if (!examInProgress) return;
+      violations++;
+      document.getElementById("violationCount").textContent = violations;
+      document.getElementById("modalViolationNum").textContent = violations;
+      document.getElementById("cheatMessage").textContent = reason;
+
+      // Bunyikan beep peringatan
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(520, ctx.currentTime);
+        osc.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.35);
+      } catch (e) {}
+
+      if (violations >= 3) {
+        document.getElementById("cheatModal").classList.add("hidden");
+        submitExam("Terkunci Otomatis (3x Pelanggaran)");
+      } else {
+        document.getElementById("cheatModal").classList.remove("hidden");
+      }
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && examInProgress) {
+        registerViolation("Anda terdeteksi meninggalkan halaman ujian atau membuka aplikasi/tab lain!");
+      }
+    });
+
+    document.addEventListener("fullscreenchange", () => {
+      if (!document.fullscreenElement && examInProgress) {
+        registerViolation("Anda keluar dari Mode Layar Penuh (Fullscreen)!");
+      }
+    });
+
+    document.addEventListener("contextmenu", (e) => {
+      if (examInProgress) e.preventDefault();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (examInProgress && (e.ctrlKey || e.metaKey) && ["c", "v", "u", "s", "p"].includes(e.key.toLowerCase())) {
+        e.preventDefault();
+      }
+    });
+
+    async function resumeFullscreenAfterWarning() {
+      document.getElementById("cheatModal").classList.add("hidden");
+      try {
+        if (document.documentElement.requestFullscreen) {
+          await document.documentElement.requestFullscreen();
+        }
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // RENDER SOAL & NAVIGASI DRAWER MOBILE
+    // =========================================================================
+    function toggleDrawer(open) {
+      const drawer = document.getElementById("navDrawer");
+      const backdrop = document.getElementById("drawerBackdrop");
+      if (open) {
+        drawer.classList.remove("closed");
+        drawer.classList.add("open");
+        backdrop.classList.remove("hidden");
+      } else {
+        drawer.classList.remove("open");
+        drawer.classList.add("closed");
+        backdrop.classList.add("hidden");
+      }
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById("questionGrid");
+      grid.innerHTML = "";
+      let answeredCount = 0;
+
+      QUESTIONS.forEach((q, idx) => {
+        const val = userAnswers[q.no];
+        const isAnswered = val !== undefined && String(val).trim() !== "";
+        if (isAnswered) answeredCount++;
+
+        const btn = document.createElement("button");
+        btn.textContent = q.no;
+        let cls = "h-10 rounded-xl font-extrabold text-xs border transition flex items-center justify-center ";
+        if (idx === currentIdx) {
+          cls += "bg-blue-700 text-white border-blue-800 ring-2 ring-blue-300";
+        } else if (userDoubts[q.no]) {
+          cls += "bg-amber-400 text-slate-900 border-amber-500";
+        } else if (isAnswered) {
+          cls += "bg-emerald-500 text-white border-emerald-600";
+        } else {
+          cls += "bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200";
+        }
+        btn.className = cls;
+        btn.onclick = () => {
+          renderQuestion(idx);
+          toggleDrawer(false);
+        };
+        grid.appendChild(btn);
+      });
+
+      document.getElementById("answeredCounter").textContent = answeredCount;
+      document.getElementById("mobileProgressBadge").textContent = `${answeredCount}/35`;
+    }
+
+    function renderQuestion(idx) {
+      currentIdx = idx;
+      const q = QUESTIONS[idx];
+      document.getElementById("currentNumLabel").textContent = q.no;
+
+      // Badge Tipe Soal
+      const badgeMap = {
+        pg: "Pilihan Ganda Biasa (Poin 3)",
+        pgk: "Pilihan Ganda Kompleks (Poin 3)",
+        matching: "Menjodohkan Isian (Poin 3)",
+        essay: "Essay Berstruktur (Koreksi Manual)"
+      };
+      document.getElementById("questionTypeBadge").textContent = badgeMap[q.type];
+
+      let html = "";
+
+      // Instruksi khusus jika ada
+      if (q.instruction) {
+        html += `<div class="p-2.5 rounded-xl bg-blue-50 border border-blue-100 text-xs text-blue-900 font-semibold">${q.instruction}</div>`;
+      }
+
+      // Gambar Soal (Full width & nyaman di layar HP)
+      if (q.image) {
+        html += `
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 flex flex-col items-center">
+            <img src="${q.image}" alt="Gambar Soal ${q.no}"
+                 onerror="this.parentElement.innerHTML='<div class=\\'p-4 text-center text-xs text-amber-700 bg-amber-50 rounded-lg w-full\\'>🖼️ Gambar Soal No. ${q.no} (${q.image}) — Pastikan file gambar diunggah ke folder GitHub yang sama.</div>'"
+                 class="max-h-64 sm:max-h-72 w-auto rounded-lg object-contain shadow-sm" />
+          </div>
+        `;
+      }
+
+      // Teks Bacaan (Passage) dengan ruang luas & nyaman dibaca di HP
+      if (q.passage) {
+        html += `
+          <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-3.5 sm:p-4 space-y-1.5">
+            ${q.passageTitle ? `<p class="text-xs font-extrabold text-amber-900 uppercase tracking-wide">${q.passageTitle}</p>` : ""}
+            <p class="text-sm sm:text-[15px] leading-relaxed text-slate-800">${q.passage}</p>
+          </div>
+        `;
+      }
+
+      // 1. RENDER PILIHAN GANDA BIASA
+      if (q.type === "pg") {
+        html += `<p class="text-sm sm:text-base font-bold text-slate-900 leading-snug">${q.no}. ${q.text}</p>`;
+        html += `<div class="space-y-2.5 pt-1">`;
+        q.options.forEach(opt => {
+          const selected = userAnswers[q.no] === opt.key;
+          html += `
+            <label onclick="selectAnswer(${q.no}, '${opt.key}')"
+                   class="flex items-start gap-3 p-3.5 rounded-xl border-2 cursor-pointer transition ${
+                     selected ? "border-blue-700 bg-blue-50/80" : "border-slate-200 hover:border-blue-300 bg-white"
+                   }">
+              <span class="w-7 h-7 rounded-lg font-extrabold text-xs flex items-center justify-center shrink-0 ${
+                selected ? "bg-blue-700 text-white" : "bg-slate-100 text-slate-700"
+              }">${opt.key}</span>
+              <span class="text-sm text-slate-800 font-medium pt-0.5 leading-snug">${opt.text}</span>
+            </label>
+          `;
+        });
+        html += `</div>`;
+      }
+
+      // 2. RENDER PILIHAN GANDA KOMPLEKS (11 - 25)
+      if (q.type === "pgk") {
+        html += `
+          <div class="bg-slate-800 text-white rounded-xl p-3 text-xs space-y-1">
+            <p class="font-bold text-amber-300">Ketentuan Pilihan Ganda Kompleks:</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1 text-[11px]">
+              <span><strong>A.</strong> Jika pernyataan 1, 2, 3 benar</span>
+              <span><strong>B.</strong> Jika pernyataan 1, 3 benar</span>
+              <span><strong>C.</strong> Jika pernyataan 2, 4 benar</span>
+              <span><strong>D.</strong> Jika pernyataan semua benar</span>
+            </div>
+          </div>
+          <p class="text-sm sm:text-base font-bold text-slate-900 leading-snug">${q.no}. ${q.text}</p>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-1.5 text-sm text-slate-800">
+            ${q.statements.map(st => `<p class="leading-snug">${st}</p>`).join("")}
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+        `;
+        const pgkOpts = [
+          { key: "A", label: "Pernyataan 1, 2, 3 benar" },
+          { key: "B", label: "Pernyataan 1, 3 benar" },
+          { key: "C", label: "Pernyataan 2, 4 benar" },
+          { key: "D", label: "Semua pernyataan benar (1, 2, 3, 4)" }
+        ];
+        pgkOpts.forEach(opt => {
+          const selected = userAnswers[q.no] === opt.key;
+          html += `
+            <label onclick="selectAnswer(${q.no}, '${opt.key}')"
+                   class="flex items-center gap-3 p-3 rounded-xl border-2 cursor-pointer transition ${
+                     selected ? "border-blue-700 bg-blue-50/80" : "border-slate-200 hover:border-blue-300 bg-white"
+                   }">
+              <span class="w-7 h-7 rounded-lg font-extrabold text-xs flex items-center justify-center shrink-0 ${
+                selected ? "bg-blue-700 text-white" : "bg-slate-100 text-slate-700"
+              }">${opt.key}</span>
+              <span class="text-xs sm:text-sm font-semibold text-slate-800">${opt.label}</span>
+            </label>
+          `;
+        });
+        html += `</div>`;
+      }
+
+      // 3. RENDER MENJODOHKAN ISIAN (26 - 30)
+      if (q.type === "matching") {
+        html += `
+          <div class="p-3 rounded-xl bg-indigo-50 border border-indigo-200 space-y-2">
+            <p class="text-xs font-bold text-indigo-900">Jodohkan Statement A dengan pasangan Statement B yang tepat berdasarkan teks Taylor Swift di atas:</p>
+            <div class="p-3 bg-white rounded-lg border border-indigo-100">
+              <span class="text-[11px] font-bold uppercase text-slate-400">Statement A</span>
+              <p class="text-sm sm:text-base font-extrabold text-slate-900 mt-0.5">${q.statementA}</p>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-indigo-900 mb-1">Pilih Pasangan Statement B:</label>
+              <select onchange="selectAnswer(${q.no}, this.value)"
+                      class="w-full p-3 rounded-xl border-2 border-indigo-300 focus:border-blue-700 bg-white text-sm font-bold text-slate-800">
+                <option value="">-- Pilih Jawaban Pasangan (Statement B) --</option>
+                ${q.choices.map(ch => `
+                  <option value="${ch}" ${userAnswers[q.no] === ch ? "selected" : ""}>${ch}</option>
+                `).join("")}
+              </select>
+            </div>
+          </div>
+        `;
+      }
+
+      // 4. RENDER ESSAY BERSTRUKTUR (31 - 35)
+      if (q.type === "essay") {
+        const currentText = userAnswers[q.no] || "";
+        html += `
+          <p class="text-sm sm:text-base font-bold text-slate-900 leading-snug">${q.text}</p>
+          <div>
+            <label class="block text-xs font-bold text-slate-500 mb-1">Tuliskan jawaban lengkap Anda di bawah ini:</label>
+            <textarea rows="5" oninput="selectAnswer(${q.no}, this.value)"
+                      placeholder="Ketik jawaban essay Anda dengan jelas..."
+                      class="w-full p-3.5 rounded-xl border-2 border-slate-300 focus:border-blue-700 outline-none text-sm leading-relaxed">${currentText}</textarea>
+          </div>
+        `;
+      }
+
+      document.getElementById("questionCard").innerHTML = html;
+      document.getElementById("questionScrollArea").scrollTop = 0;
+
+      // Update tombol navigasi bawah
+      document.getElementById("btnPrev").disabled = idx === 0;
+      if (idx === QUESTIONS.length - 1) {
+        document.getElementById("btnNext").classList.add("hidden");
+        document.getElementById("btnSubmitBottom").classList.remove("hidden");
+      } else {
+        document.getElementById("btnNext").classList.remove("hidden");
+        document.getElementById("btnSubmitBottom").classList.add("hidden");
+      }
+
+      renderGrid();
+    }
+
+    function selectAnswer(qNo, value) {
+      userAnswers[qNo] = value;
+      if (QUESTIONS[currentIdx].type !== "essay" && QUESTIONS[currentIdx].type !== "matching") {
+        renderQuestion(currentIdx);
+      } else {
+        renderGrid();
+      }
+    }
+
+    function toggleDoubt() {
+      const qNo = QUESTIONS[currentIdx].no;
+      userDoubts[qNo] = !userDoubts[qNo];
+      renderGrid();
+    }
+
+    function prevQuestion() {
+      if (currentIdx > 0) renderQuestion(currentIdx - 1);
+    }
+
+    function nextQuestion() {
+      if (currentIdx < QUESTIONS.length - 1) renderQuestion(currentIdx + 1);
+    }
+
+    // =========================================================================
+    // PENGUMPULAN UJIAN & PENGUNCIAN PERANGKAT (TANPA TAMPILKAN SKOR KE SISWA)
+    // =========================================================================
+    function confirmSubmitExam() {
+      let unanswered = 0;
+      QUESTIONS.forEach(q => {
+        if (!userAnswers[q.no] || String(userAnswers[q.no]).trim() === "") unanswered++;
+      });
+
+      const msg = unanswered > 0
+        ? `Masih ada ${unanswered} soal yang belum dijawab.\nApakah Anda yakin ingin mengumpulkan ujian sekarang? Setelah dikumpulkan, perangkat akan terkunci.`
+        : `Semua 35 soal sudah terjawab.\nYakin ingin mengumpulkan ujian sekarang? Setelah dikumpulkan, perangkat akan terkunci.`;
+
+      if (confirm(msg)) {
+        submitExam("Selesai Normal");
+      }
+    }
+
+    async function submitExam(statusText) {
+      examInProgress = false;
+      clearInterval(timerInterval);
+      document.body.classList.remove("exam-active");
+
+      // Hitung Skor Otomatis: Soal 1-30 benar = 3 poin (Max 90), Essay 31-35 = 0 poin
+      let benarObjektif = 0;
+      QUESTIONS.forEach(q => {
+        if (q.type !== "essay") {
+          const ans = (userAnswers[q.no] || "").trim();
+          if (ans === q.answer) {
+            benarObjektif++;
+          }
+        }
+      });
+      const skorOtomatis = benarObjektif * 3;
+      const finishTime = new Date().toLocaleString("id-ID");
+      const submissionId = "SUB-" + Date.now();
+
+      const submissionRecord = {
+        id: submissionId,
+        timestamp: finishTime,
+        nama: studentInfo.name,
+        kelas: studentInfo.kelas,
+        absen: studentInfo.absen,
+        status: statusText,
+        pelanggaran: violations,
+        benarObjektif: benarObjektif,
+        skorOtomatis: skorOtomatis,
+        skorEssay: 0,
+        totalNilai: skorOtomatis,
+        answers: userAnswers,
+        deviceId: deviceId,
+        synced: false
+      };
+
+      // Simpan ke penyimpanan lokal browser (cadangan agar nilai siswa lain tidak hilang)
+      const localHistory = JSON.parse(localStorage.getItem("ALFAHD_LOCAL_SUBMISSIONS") || "[]");
+      localHistory.push(submissionRecord);
+      localStorage.setItem("ALFAHD_LOCAL_SUBMISSIONS", JSON.stringify(localHistory));
+
+      // Kunci perangkat ini agar siswa tidak bisa mengerjakan ulang
+      localStorage.setItem("ALFAHD_DEVICE_LOCKED", JSON.stringify(submissionRecord));
+      showLockedScreen(submissionRecord);
+
+      // Kirim diam-diam di latar belakang ke Google Apps Script (jika URL sudah diatur)
+      if (APPS_SCRIPT_URL && APPS_SCRIPT_URL.startsWith("http")) {
+        try {
+          document.getElementById("lockSyncStatus").textContent = "Menyimpan ke Server...";
+          await fetch(APPS_SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              action: "submitExam",
+              ...submissionRecord
+            })
+          });
+          submissionRecord.synced = true;
+          document.getElementById("lockSyncStatus").textContent = "✓ Tersimpan di Server & Perangkat";
+        } catch (err) {
+          document.getElementById("lockSyncStatus").textContent = "✓ Tersimpan Lokal (Offline)";
+        }
+      } else {
+        document.getElementById("lockSyncStatus").textContent = "✓ Tersimpan Lokal di Perangkat";
+      }
+    }
+
+    function showLockedScreen(record) {
+      document.getElementById("loginScreen").classList.add("hidden");
+      document.getElementById("examScreen").classList.add("hidden");
+      document.getElementById("lockedScreen").classList.remove("hidden");
+
+      document.getElementById("lockName").textContent = record.nama;
+      document.getElementById("lockClassAbsen").textContent = `${record.kelas} (Absen ${record.absen})`;
+      document.getElementById("lockTime").textContent = record.timestamp;
+    }
+
+    // =========================================================================
+    // FITUR MINTA BUKA KUNCI (HUBUNGI PENGAWAS - PIN: GURU12345)
+    // =========================================================================
+    function openUnlockModal() {
+      document.getElementById("unlockPinInput").value = "";
+      document.getElementById("unlockErrorMsg").classList.add("hidden");
+      document.getElementById("unlockModal").classList.remove("hidden");
+      document.getElementById("unlockPinInput").focus();
+    }
+
+    function closeUnlockModal() {
+      document.getElementById("unlockModal").classList.add("hidden");
+    }
+
+    function verifyUnlockPin() {
+      const pin = document.getElementById("unlockPinInput").value.trim();
+      if (pin === ADMIN_PIN) {
+        // Hapus HANYA status kunci perangkat saat ini; JANGAN hapus ALFAHD_LOCAL_SUBMISSIONS!
+        localStorage.removeItem("ALFAHD_DEVICE_LOCKED");
+        userAnswers = {};
+        userDoubts = {};
+        violations = 0;
+        currentIdx = 0;
+        timerSeconds = EXAM_DURATION_MINUTES * 60;
+
+        document.getElementById("unlockModal").classList.add("hidden");
+        document.getElementById("lockedScreen").classList.add("hidden");
+        document.getElementById("loginForm").reset();
+        document.getElementById("loginScreen").classList.remove("hidden");
+        alert("Perangkat berhasil dibuka oleh Pengawas! Nilai siswa sebelumnya tetap aman tersimpan di Panel Guru.");
+      } else {
+        document.getElementById("unlockErrorMsg").classList.remove("hidden");
+      }
+    }
+
+    // =========================================================================
+    // PANEL GURU / PENGAWAS (LIHAT SKOR & KOREKSI ESSAY)
+    // =========================================================================
+    function openTeacherLogin() {
+      const pin = prompt("Masukkan PIN Guru / Pengawas:");
+      if (pin === null) return;
+      if (pin.trim() === ADMIN_PIN) {
+        document.getElementById("teacherPanel").classList.remove("hidden");
+        fetchServerResults();
+      } else {
+        alert("PIN Guru salah!");
+      }
+    }
+
+    function closeTeacherPanel() {
+      document.getElementById("teacherPanel").classList.add("hidden");
+    }
+
+    function saveScriptUrl() {
+      const url = document.getElementById("scriptUrlInput").value.trim();
+      APPS_SCRIPT_URL = url;
+      localStorage.setItem("ALFAHD_SCRIPT_URL", url);
+      alert("URL Google Apps Script berhasil disimpan!");
+      fetchServerResults();
+    }
+
+    async function fetchServerResults() {
+      const localData = JSON.parse(localStorage.getItem("ALFAHD_LOCAL_SUBMISSIONS") || "[]");
+      serverDataCache = [...localData];
+
+      if (APPS_SCRIPT_URL && APPS_SCRIPT_URL.startsWith("http")) {
+        try {
+          const res = await fetch(`${APPS_SCRIPT_URL}?action=getResults&pin=${ADMIN_PIN}`);
+          const json = await res.json();
+          if (json.status === "success" && Array.isArray(json.data)) {
+            // Gabungkan data server dan lokal tanpa duplikat ID
+            const mapById = new Map();
+            localData.forEach(item => mapById.set(item.id, item));
+            json.data.forEach(item => {
+              let parsedAns = {};
+              try { parsedAns = JSON.parse(item.detailJson || "{}"); } catch (e) {}
+              mapById.set(item.id, { ...item, answers: parsedAns });
+            });
+            serverDataCache = Array.from(mapById.values());
+          }
+        } catch (err) {
+          console.warn("Gagal mengambil data server, menampilkan data lokal:", err);
+        }
+      }
+      renderTeacherTable();
+    }
+
+    function renderTeacherTable() {
+      const filter = document.getElementById("filterKelas").value;
+      const tbody = document.getElementById("teacherTableBody");
+      const filtered = filter === "ALL"
+        ? serverDataCache
+        : serverDataCache.filter(r => r.kelas === filter);
+
+      document.getElementById("teacherStats").textContent = `Total Data Ditampilkan: ${filtered.length} Siswa`;
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="11" class="p-6 text-center text-slate-400">Belum ada data nilai untuk filter ini.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((row, idx) => `
+        <tr class="hover:bg-slate-50">
+          <td class="p-3 font-bold">${idx + 1}</td>
+          <td class="p-3 text-slate-500">${row.timestamp}</td>
+          <td class="p-3 font-bold text-slate-900">${row.nama}</td>
+          <td class="p-3"><span class="px-2 py-0.5 rounded bg-blue-100 text-blue-800 font-bold">${row.kelas}</span></td>
+          <td class="p-3 font-semibold">${row.absen}</td>
+          <td class="p-3">${row.pelanggaran > 0 ? `<span class="text-red-600 font-bold">${row.pelanggaran}x</span>` : "0"}</td>
+          <td class="p-3 font-bold">${row.benarObjektif} / 30</td>
+          <td class="p-3 font-extrabold text-blue-800">${row.skorOtomatis}</td>
+          <td class="p-3 font-extrabold text-amber-700">${row.skorEssay || 0}</td>
+          <td class="p-3 font-extrabold text-emerald-700 text-sm">${row.totalNilai}</td>
+          <td class="p-3">
+            <button onclick="openEssayModal('${row.id}')"
+                    class="px-2.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-[11px]">
+              ✎ Koreksi Essay
+            </button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function openEssayModal(subId) {
+      const record = serverDataCache.find(r => r.id === subId);
+      if (!record) return;
+      activeEssaySubmissionId = subId;
+
+      document.getElementById("essayStudentTitle").textContent = `Koreksi Essay: ${record.nama}`;
+      document.getElementById("essayStudentMeta").textContent = `${record.kelas} (Absen ${record.absen}) • Skor Otomatis Objektif: ${record.skorOtomatis}`;
+      document.getElementById("manualEssayInput").value = record.skorEssay || 0;
+
+      const essayQuestions = QUESTIONS.filter(q => q.type === "essay");
+      const ansObj = record.answers || {};
+
+      document.getElementById("essayReviewBody").innerHTML = essayQuestions.map(q => `
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+          <p class="font-bold text-slate-900">${q.text}</p>
+          <p class="p-2.5 rounded-lg bg-white border border-slate-200 text-slate-700 whitespace-pre-wrap">${ansObj[q.no] || "(Tidak dijawab)"}</p>
+        </div>
+      `).join("");
+
+      document.getElementById("essayGradeModal").classList.remove("hidden");
+    }
+
+    function closeEssayModal() {
+      document.getElementById("essayGradeModal").classList.add("hidden");
+    }
+
+    async function saveManualEssayScore() {
+      const newEssay = Number(document.getElementById("manualEssayInput").value) || 0;
+      const idx = serverDataCache.findIndex(r => r.id === activeEssaySubmissionId);
+      if (idx === -1) return;
+
+      serverDataCache[idx].skorEssay = newEssay;
+      serverDataCache[idx].totalNilai = Number(serverDataCache[idx].skorOtomatis) + newEssay;
+
+      // Update localStorage
+      const localData = JSON.parse(localStorage.getItem("ALFAHD_LOCAL_SUBMISSIONS") || "[]");
+      const lIdx = localData.findIndex(r => r.id === activeEssaySubmissionId);
+      if (lIdx !== -1) {
+        localData[lIdx].skorEssay = newEssay;
+        localData[lIdx].totalNilai = serverDataCache[idx].totalNilai;
+        localStorage.setItem("ALFAHD_LOCAL_SUBMISSIONS", JSON.stringify(localData));
+      }
+
+      // Sinkronkan ke Google Sheets
+      if (APPS_SCRIPT_URL && APPS_SCRIPT_URL.startsWith("http")) {
+        try {
+          await fetch(APPS_SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              action: "updateEssayScore",
+              pin: ADMIN_PIN,
+              id: activeEssaySubmissionId,
+              skorEssay: newEssay
+            })
+          });
+        } catch (e) {}
+      }
+
+      closeEssayModal();
+      renderTeacherTable();
+      alert("Nilai essay berhasil diperbarui!");
+    }
+
+    function exportToCSV() {
+      if (serverDataCache.length === 0) {
+        alert("Tidak ada data untuk diexport.");
+        return;
+      }
+      const headers = ["Waktu", "Nama_Siswa", "Kelas", "No_Absen", "Status", "Pelanggaran", "Benar_Objektif", "Skor_Otomatis", "Skor_Essay", "Total_Nilai"];
+      const rows = serverDataCache.map(r => [
+        `"${r.timestamp}"`, `"${r.nama}"`, `"${r.kelas}"`, r.absen, `"${r.status}"`,
+        r.pelanggaran, r.benarObjektif, r.skorOtomatis, r.skorEssay || 0, r.totalNilai
+      ].join(","));
+
+      const csvContent = "data:text/csv;charset=utf-8," + [headers.join(","), ...rows].join("\n");
+      const link = document.createElement("a");
+      link.setAttribute("href", encodeURI(csvContent));
+      link.setAttribute("download", "Rekap_Nilai_ASAS_Bahasa_Inggris_8_AlFahd.csv");
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+  </script>
+</body>
+</html>
